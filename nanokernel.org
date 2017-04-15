@@ -80,3 +80,30 @@ void nanokernel_Task_releaseDriver( Driver* driver )
     * `Driver* driver`: the driver that need to be released.
 * <u>**Return:**</u>
     * No return.
+
+```C
+void nanokernel_Task_terminate( nanokernel_Task_t* task )
+```
+
+* <u>**Description:**</u>
+    * terminate a task.
+* <u>**Notes:**</u>
+    * This function called automatically after the`task` finishes or can be called manually anytime.
+* <u>**Parameters:**</u>
+    * `nanokernel_Task_t* task`: task need to be terminated.
+* <u>**Return:**</u>
+    * No return.
+
+```C
+TaskID nanokernel_Task_getID()
+```
+
+* <u>**Description:**</u>
+    * get the ID of the current task.
+* <u>**Notes:**</u>
+    * TaskID is an alias to `int`.
+    * this function must be called within a task.
+* <u>**Parameters:**</u>
+    * No paramters.
+* <u>**Return:**</u>
+    * return the current task ID.
