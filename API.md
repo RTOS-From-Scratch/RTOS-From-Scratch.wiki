@@ -1,3 +1,3 @@
 ### Kernel
 
-*[[Nanokernel|nanokernel]]
+* [[Nanokernel|nanokernel]]
