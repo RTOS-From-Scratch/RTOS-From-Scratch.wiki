@@ -1,3 +1,9 @@
+> hello
+> it's me
+<br>
+> Frankenstein :D
+
+
 # Nano Kernel configuration
 
 ```C
