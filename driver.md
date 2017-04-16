@@ -14,6 +14,8 @@
 > * <u>**Return:**</u>
 >     * return a pointer to the requested Driver.
 
+<br />
+
 ```C
 void Driver_deinit( Driver* driver )
 ```
@@ -26,6 +28,8 @@ void Driver_deinit( Driver* driver )
 >     * `Driver* driver`: the driver that need to be released.
 > * <u>**Return:**</u>
 >     * No return.
+
+<br />
 
 ```C
 bool Driver_isAvailable( DriverName driverName, Module module )
