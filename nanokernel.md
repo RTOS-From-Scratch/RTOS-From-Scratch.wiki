@@ -22,6 +22,8 @@
 > * <u>**Return:**</u>
 >     * No return.
 
+<br />
+
 ```C
 void nanokernel_bootup()
 ```
@@ -61,6 +63,8 @@ nanokernel_Task_t* nanokernel_Task_create( size_t stack_len,
 > * <u>**Return:**</u>
 >     * a pointer points to the new task.
 
+<br />
+
 ```C
 Driver* nanokernel_Task_requestDriver( DriverName driverName, Module module )
 ```
@@ -76,6 +80,8 @@ Driver* nanokernel_Task_requestDriver( DriverName driverName, Module module )
 > * <u>**Return:**</u>
 >     * return a pointer to the requested Driver.
 
+<br />
+
 ```C
 void nanokernel_Task_releaseDriver( Driver* driver )
 ```
@@ -89,6 +95,8 @@ void nanokernel_Task_releaseDriver( Driver* driver )
 > * <u>**Return:**</u>
 >     * No return.
 
+<br />
+
 ```C
 void nanokernel_Task_terminate( nanokernel_Task_t* task )
 ```
@@ -101,6 +109,8 @@ void nanokernel_Task_terminate( nanokernel_Task_t* task )
 >     * `nanokernel_Task_t* task`: task need to be terminated.
 > * <u>**Return:**</u>
 >     * No return.
+
+<br />
 
 ```C
 TaskID nanokernel_Task_getID()
