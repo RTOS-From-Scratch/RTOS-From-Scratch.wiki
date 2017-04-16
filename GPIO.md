@@ -31,7 +31,7 @@ void GPIO_deinit( Driver* driver )
 >         * `Driver_construct` in `Drivers`.
 >         * `nanokernel_Tasl_requestDriver` in `Kernel`.
 > * <u>**Parameters:**</u>
->     * `Driver* driver`: the driver need to be initiated.
+>     * `Driver* driver`: the driver need to be de-initiated.
 > * <u>**Return:**</u>
 >     * No return.
 
@@ -46,9 +46,9 @@ void GPIO_write( Driver* driver, PIN_STATE state )
 > * <u>**Notes:**</u>
 >     * `driver` parameter is constructed from one of two function:
 >         * `Driver_construct` in `Drivers`.
->         * `nanokernel_Tasl_requestDriver` in `Kernel`.
+>         * `nanokernel_Task_requestDriver` in `Kernel`.
 > * <u>**Parameters:**</u>
->     * `Driver* driver`: the driver need to be initiated.
+>     * `Driver* driver`: the driver need to write into.
 >     * `PIN_STATE state`: this is an `enum` that holds `GPIO` states like:
 >          * `LOW`.
 >          * `HIGH`.
@@ -68,7 +68,7 @@ PIN_STATE GPIO_read( Driver* driver )
 >         * `Driver_construct` in `Drivers`.
 >         * `nanokernel_Tasl_requestDriver` in `Kernel`.
 > * <u>**Parameters:**</u>
->     * `Driver* driver`: the driver need to be initiated.
+>     * `Driver* driver`: the driver need to read from.
 > * <u>**Return:**</u>
 >     * `PIN_STATE`: this is an `enum` that holds `GPIO` states like:
 >          * `LOW`.
