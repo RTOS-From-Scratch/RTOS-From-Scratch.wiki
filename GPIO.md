@@ -101,7 +101,7 @@ PIN_STATE GPIO_read( GPIO_Driver* gpio )
 > * <u>**Notes:**</u>
 >     * `gpio` parameter is constructed from one of two function:
 >         * `Driver_construct` in `Drivers`.
->         * `nanokernel_Tasl_requestDriver` in `Kernel`.
+>         * `nanokernel_Task_requestDriver` in `Kernel`.
 > * <u>**Parameters:**</u>
 >     * `GPIO_Driver* gpio`: the gpio driver need to read from.
 > * <u>**Return:**</u>
