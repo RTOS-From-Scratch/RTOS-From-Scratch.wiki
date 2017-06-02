@@ -1,6 +1,6 @@
 # Nano Kernel
-* [Nano Kernel configuration](#nano-kernel-configuration)
-* [Tasks](#tasks)
+* [Nano Kernel configuration](nanokernel/nano-kernel-configuration)
+* [Tasks](nanokernel/tasks)
 
 <br>
 <br>
