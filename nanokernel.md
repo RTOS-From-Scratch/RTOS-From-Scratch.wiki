@@ -1,5 +1,5 @@
 # Nano Kernel
-* [[Nano Kernel configuration|nanokernel/nano-kernel-configuration]]
+* [[Nano Kernel configuration|nanokernel/nanokernel-configuration]]
 * [[Tasks|nanokernel/tasks]]
 
 <br>
