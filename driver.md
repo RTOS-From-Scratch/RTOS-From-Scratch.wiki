@@ -17,7 +17,7 @@
 <br />
 
 ```C
-void Driver_deinit( Driver* driver )
+void Driver_deinit( DriverName driverName, Driver* driver )
 ```
 
 > * <u>**Description:**</u>
@@ -25,6 +25,7 @@ void Driver_deinit( Driver* driver )
 > * <u>**Notes:**</u>
 >     * This function has the same result as `nanokernel_Task_releaseDriver` in `Kernel`.
 > * <u>**Parameters:**</u>
+> *   * `DriverName driverName`: This is the name of Driver like `GPIO`, `UART`, `SPI`, ...
 >     * `Driver* driver`: the driver that need to be released.
 > * <u>**Return:**</u>
 >     * No return.
