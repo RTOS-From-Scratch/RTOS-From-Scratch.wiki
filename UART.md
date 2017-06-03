@@ -156,7 +156,7 @@ void UART_deinit( UART_Driver* uart )
 <br />
 
 ```C
-void UART_write( UART_Driver* uart, byte data )
+void UART_write( UART_Driver* uart, byte* data, size_t data_len )
 ```
 
 > * <u>**Description:**</u>
@@ -168,16 +168,19 @@ void UART_write( UART_Driver* uart, byte data )
 >     * `byte` is an alias to `unsigned char`
 > * <u>**Parameters:**</u>
 >     * `UART_Driver* uart`: the uart needed to write into.
->     * `byte data`: data to be written.
+>     * `byte* data`: array of data to be written.
+>     * `size_t data_len`: length of the data.
 > * <u>**Return:**</u>
 >     * No return.
 
+<br />
+
 ```C
-void UART_writeLine( UART_Driver* uart, byte* data )
+void UART_writeInt( UART_Driver* uart, int data )
 ```
 
 > * <u>**Description:**</u>
->     * write array of bytes to `UART` uart.
+>     * write an integer to `UART` uart.
 > * <u>**Notes:**</u>
 >     * `uart` parameter is constructed from one of two function:
 >         * `Driver_construct` in `Drivers`.
@@ -185,7 +188,43 @@ void UART_writeLine( UART_Driver* uart, byte* data )
 >     * `byte` is an alias to `unsigned char`
 > * <u>**Parameters:**</u>
 >     * `UART_Driver* uart`: the uart needed to write into.
->     * `byte* data`: data to be written.
+>     * `int data`: an integer to be written.
+> * <u>**Return:**</u>
+>     * No return.
+
+<br />
+
+```C
+void UART_print( UART_Driver* uart, char* data )
+```
+
+> * <u>**Description:**</u>
+>     * write string (array of characters) to `UART` uart.
+> * <u>**Notes:**</u>
+>     * `uart` parameter is constructed from one of two function:
+>         * `Driver_construct` in `Drivers`.
+>         * `nanokernel_Task_requestDriver` in `Kernel`.
+> * <u>**Parameters:**</u>
+>     * `UART_Driver* uart`: the uart needed to write into.
+>     * `char* data`: array of char to be sent.
+> * <u>**Return:**</u>
+>     * No return.
+
+<br />
+
+```C
+void UART_println( UART_Driver* uart, char* data )
+```
+
+> * <u>**Description:**</u>
+>     * write string (array of characters) to `UART` uart with endline at the send of the stream.
+> * <u>**Notes:**</u>
+>     * `uart` parameter is constructed from one of two function:
+>         * `Driver_construct` in `Drivers`.
+>         * `nanokernel_Task_requestDriver` in `Kernel`.
+> * <u>**Parameters:**</u>
+>     * `UART_Driver* uart`: the uart needed to write into.
+>     * `char* data`: array of char to be sent.
 > * <u>**Return:**</u>
 >     * No return.
 
@@ -207,8 +246,28 @@ byte UART_read( UART_Driver* uart )
 > * <u>**Return:**</u>
 >     * `byte`: the read byte.
 
+<br />
+
 ```C
-byte* UART_readLine( UART_Driver* uart, byte* buffer, size_t len )
+int UART_readInt( UART_Driver* uart )
+```
+
+> * <u>**Description:**</u>
+>     * read an integer from `UART` uart.
+> * <u>**Notes:**</u>
+>     * `uart` parameter is constructed from one of two function:
+>         * `Driver_construct` in `Drivers`.
+>         * `nanokernel_Task_requestDriver` in `Kernel`.
+> * <u>**Parameters:**</u>
+>     * `UART_Driver* uart`: the uart needed to read from.
+
+> * <u>**Return:**</u>
+>     * `int`: an integer to be read.
+
+<br />
+
+```C
+byte* UART_readAll( UART_Driver* uart, byte* buffer, size_t len )
 ```
 
 > * <u>**Description:**</u>
