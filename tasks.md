@@ -1,7 +1,7 @@
 ```C
 nanokernel_Task_t* nanokernel_Task_create( size_t stack_len,
                                            Priority_t priority,
-                                           void (*run)(),
+                                           void (*nanokernel_Task_entry)(),
                                            uint8_t maxNumberOfDrivers )
 ```
 
@@ -15,6 +15,8 @@ nanokernel_Task_t* nanokernel_Task_create( size_t stack_len,
 > * <u>**Parameters:**</u>
 >     * `size_t stack_len`: length of the stack.
 >     * `Priority_t priority`: task priority, where `priority` is in a descending order where <u>for example<u/> priority 0 is higher than priority 1.
+>     * `void (*nanokernel_Task_entry)()`: the task entry (function name).
+>     * `uint8_t maxNumberOfDrivers`: the maximum number of Drivers that will be constructed inside this task, This variable help in freeing these drivers after task termination.
 > * <u>**Return:**</u>
 >     * a pointer points to the new task.
 
@@ -62,6 +64,36 @@ void nanokernel_Task_terminate( nanokernel_Task_t* task )
 >     * This function called automatically after the`task` finishes or can be called manually anytime.
 > * <u>**Parameters:**</u>
 >     * `nanokernel_Task_t* task`: task need to be terminated.
+> * <u>**Return:**</u>
+>     * No return.
+
+<br />
+
+```C
+void nanokernel_Task_block( nanokernel_Task_t* task )
+```
+
+> * <u>**Description:**</u>
+>     * block a task.
+> * <u>**Notes:**</u>
+>     * This function (until this point) is not working on a function of equal priority tasks.
+> * <u>**Parameters:**</u>
+>     * `nanokernel_Task_t* task`: task need to be blocked.
+> * <u>**Return:**</u>
+>     * No return.
+
+<br />
+
+```C
+void nanokernel_Task_unblock( nanokernel_Task_t* task )
+```
+
+> * <u>**Description:**</u>
+>     * unblock a task.
+> * <u>**Notes:**</u>
+>     * This function (until this point) is not working on a function of equal priority tasks.
+> * <u>**Parameters:**</u>
+>     * `nanokernel_Task_t* task`: task need to be unblocked.
 > * <u>**Return:**</u>
 >     * No return.
 
