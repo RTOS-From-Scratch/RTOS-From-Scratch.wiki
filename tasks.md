@@ -9,8 +9,8 @@ nanokernel_Task_t* nanokernel_Task_create( size_t stack_len,
 >     * create a task.
 > * <u>**Notes:**</u>
 >     * This should be called:
-    >     * after `nanokernel_init` and before `nanokernel_bootup`.
-    >     * within another task.
+>         * after `nanokernel_init` and before `nanokernel_bootup`.
+>         * within another task.
     *`Priority_t` is of type `int`, the user can pass any `int` number.
 > * <u>**Parameters:**</u>
 >     * `size_t stack_len`: length of the stack.
