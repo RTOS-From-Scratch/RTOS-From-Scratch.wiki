@@ -69,3 +69,34 @@ bool Timer_isDone( Timer_Driver* timer )
 >     * true : when the timer reaches the timeout.
 
 <br />
+
+```C
+void Timer_reset( Timer_Driver *timer, int newDelay )
+```
+> * <u>**Description:**</u>
+>     * this function is to reset the value that the timer should reach.
+> * <u>**Notes:**</u>
+>     * this function shouldn't be called without calling `Timer_init` and `Timer_start` function before it.
+>     * the value is in the unit of ticks not seconds.
+>     * the max value it can hold in hex is 0xFFFFFFFF.
+> * <u>**Parameters:**</u>
+>     * `Timer_Driver* timer`: a pointer to the struct of timer constructed before.
+>     * `int newDelay` : the new value of the timer timeout.
+> * <u>**Return:**</u>
+>     * no return.
+
+<br />
+
+```C
+void Timer_stop( Timer_Driver* timer )
+```
+> * <u>**Description:**</u>
+>     * this function is to pause the timer.
+> * <u>**Notes:**</u>
+>     * this function shouldn't be called without calling `Timer_init` and `Timer_start` function before it.
+> * <u>**Parameters:**</u>
+>     * `Timer_Driver* timer`: a pointer to the struct of timer constructed before.
+> * <u>**Return:**</u>
+>     * no return.
+
+<br />
