@@ -27,7 +27,7 @@ void UART_enable( UART_Driver* uart )
 > * <u>**Description:**</u>
 >     * enable the driver.
 > * <u>**Notes:**</u>
->     * `gpio` parameter is constructed from one of two function:
+>     * `uart` parameter is constructed from one of two function:
 >         * `Driver_construct` in `Drivers`.
 >         * `nanokernel_Task_requestDriver` in `Kernel`.
 > * <u>**Parameters:**</u>
@@ -55,9 +55,9 @@ void UART_disable( UART_Driver* uart )
 <br />
 
 ```C
-void GPIO_ISR_init( UART_Driver* uart,
+void UART_ISR_init( UART_Driver* uart,
                     UART_BAUDRATE baudRate,
-                    GPIO_ISR_MODE ISR_mode,
+                    UART_ISR_MODE ISR_mode,
                     ISR_PRIORITY priority,
                     void(*ISR_handler)(),
                     bool autoEnable )
@@ -70,7 +70,7 @@ void GPIO_ISR_init( UART_Driver* uart,
 >         * `Driver_construct` in `Drivers`.
 >         * `nanokernel_Task_requestDriver` in `Kernel`.
 > * <u>**Parameters:**</u>
->     * `UART_Driver* gpio`: the uart driver needed to be initiated.
+>     * `UART_Driver* uart`: the uart driver needed to be initiated.
 >     * `UART_BAUDRATE_t baudRate`: this is an `enum` that holds `UART` baud rates like:
 >         * `BR_9600`
 >         * `BR_115200`
@@ -104,17 +104,17 @@ void UART_ISR_enable( UART_Driver* uart )
 <br />
 
 ```C
-void GPIO_ISR_disable( GPIO_Driver* gpio )
+void UART_ISR_disable( UART_Driver* uart )
 ```
 
 > * <u>**Description:**</u>
->     * disable the ISR of gpio driver.
+>     * disable the ISR of uart driver.
 > * <u>**Notes:**</u>
->     * `gpio` parameter is constructed from one of two function:
+>     * `uart` parameter is constructed from one of two function:
 >         * `Driver_construct` in `Drivers`.
 >         * `nanokernel_Task_requestDriver` in `Kernel`.
 > * <u>**Parameters:**</u>
->     * `GPIO_Driver* gpio`: the gpio driver ISR needed to be disabled.
+>     * `UART_Driver* uart`: the uart driver ISR needed to be disabled.
 > * <u>**Return:**</u>
 >     * No return.
 
