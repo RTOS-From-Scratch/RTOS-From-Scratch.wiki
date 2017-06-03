@@ -68,7 +68,7 @@ void nanokernel_Task_terminate( nanokernel_Task_t* task )
 <br />
 
 ```C
-TaskID nanokernel_Task_getID()
+TaskID nanokernel_Task_getCurrentTaskID()
 ```
 
 > * <u>**Description:**</u>
@@ -80,3 +80,18 @@ TaskID nanokernel_Task_getID()
 >     * No paramters.
 > * <u>**Return:**</u>
 >     * return the current task ID.
+
+<br />
+
+```C
+TaskID nanokernel_Task_getID( nanokernel_Task_t* task )
+```
+
+> * <u>**Description:**</u>
+>     * get the ID of `task`.
+> * <u>**Notes:**</u>
+>     * TaskID is an alias to `int`.
+> * <u>**Parameters:**</u>
+>     * `nanokernel_Task_t* task`: that task that we want to get its ID.
+> * <u>**Return:**</u>
+>     * return the `task` ID.
