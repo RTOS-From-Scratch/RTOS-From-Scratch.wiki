@@ -1,75 +1,190 @@
 ```C
-void UART_init( Driver* driver, UART_BAUDRATE_t baudRate, UART_MODE_t mode )
+void UART_init( UART_Driver* uart, UART_BAUDRATE_t baudRate, bool autoEnable )
 ```
 
 > * <u>**Description:**</u>
->     * init a `UART` driver.
+>     * init a `UART` uart.
 > * <u>**Notes:**</u>
->     * `driver` parameter is constructed from one of two function:
+>     * `uart` parameter is constructed from one of two function:
 >         * `Driver_construct` in `Drivers`.
 >         * `nanokernel_Task_requestDriver` in `Kernel`.
 > * <u>**Parameters:**</u>
->     * `Driver* driver`: the driver needed to be initiated.
+>     * `UART_Driver* uart`: the uart needed to be initiated.
 >     * `UART_BAUDRATE_t baudRate`: this is an `enum` that holds `UART` baud rates like:
 >         * `BR_9600`
 >         * `BR_115200`
 >         * etc ...
->     * UART_MODE_t mode: this is an `enum` that holds `UART` modes like:
->         * `UART_MODE_Tx`.
->         * `UART_MODE_Rx`.
->         * `UART_MODE_TxRx`.
+>     * `bool autoEnable`: if you want to enable the driver immediately after initiation.
 > * <u>**Return:**</u>
 >     * No return.
 
 <br />
 
 ```C
-void UART_deinit( Driver* driver )
+void UART_enable( UART_Driver* uart )
 ```
 
 > * <u>**Description:**</u>
->     * de-initiate a `UART` driver.
+>     * enable the driver.
 > * <u>**Notes:**</u>
->     * `driver` parameter is constructed from one of two function:
+>     * `gpio` parameter is constructed from one of two function:
 >         * `Driver_construct` in `Drivers`.
 >         * `nanokernel_Task_requestDriver` in `Kernel`.
 > * <u>**Parameters:**</u>
->     * `Driver* driver`: the driver needed to be de-initiated.
+>     * `UART_Driver* uart`: the uart driver needed to be enabled.
 > * <u>**Return:**</u>
 >     * No return.
 
 <br />
 
 ```C
-void UART_write( Driver* driver, byte data )
+void UART_disable( UART_Driver* uart )
 ```
 
 > * <u>**Description:**</u>
->     * write a byte to `UART` driver.
+>     * disable the driver.
 > * <u>**Notes:**</u>
->     * `driver` parameter is constructed from one of two function:
+>     * `uart` parameter is constructed from one of two function:
+>         * `Driver_construct` in `Drivers`.
+>         * `nanokernel_Task_requestDriver` in `Kernel`.
+> * <u>**Parameters:**</u>
+>     * `UART_Driver* uart`: the uart driver needed to be disabled.
+> * <u>**Return:**</u>
+>     * No return.
+
+<br />
+
+```C
+void GPIO_ISR_init( UART_Driver* uart,
+                    UART_BAUDRATE baudRate,
+                    GPIO_ISR_MODE ISR_mode,
+                    ISR_PRIORITY priority,
+                    void(*ISR_handler)(),
+                    bool autoEnable )
+```
+
+> * <u>**Description:**</u>
+>     * initiate the driver for Interrupt Service Routine.
+> * <u>**Notes:**</u>
+>     * `uart` parameter is constructed from one of two function:
+>         * `Driver_construct` in `Drivers`.
+>         * `nanokernel_Task_requestDriver` in `Kernel`.
+> * <u>**Parameters:**</u>
+>     * `UART_Driver* gpio`: the uart driver needed to be initiated.
+>     * `UART_BAUDRATE_t baudRate`: this is an `enum` that holds `UART` baud rates like:
+>         * `BR_9600`
+>         * `BR_115200`
+>         * etc ...
+>     * `UART_ISR_MODE ISR_mode`: this is an enum that hold ISR modes like:
+>          * `UART_ISR_MODE_Tx`.
+>          * `UART_ISR_MODE_Rx`.
+>     * `void(*ISR_handler)()`: this is the function (handler) that will be triggered when ISR is invoked.
+>     * `ISR_PRIORITY priority`: this enum holds the available priorities from `Priority_0` to `Priority_7`.
+>     * `bool autoEnable`: if you want to enable the driver immediately after initiation. 
+> * <u>**Return:**</u>
+>     * No return.
+
+<br />
+
+```C
+void UART_ISR_enable( UART_Driver* uart )
+```
+
+> * <u>**Description:**</u>
+>     * enable the ISR of uart driver.
+> * <u>**Notes:**</u>
+>     * `uart` parameter is constructed from one of two function:
+>         * `Driver_construct` in `Drivers`.
+>         * `nanokernel_Task_requestDriver` in `Kernel`.
+> * <u>**Parameters:**</u>
+>     * `UART_Driver* uart`: the uart driver ISR needed to be enabled.
+> * <u>**Return:**</u>
+>     * No return.
+
+<br />
+
+```C
+void GPIO_ISR_disable( GPIO_Driver* gpio )
+```
+
+> * <u>**Description:**</u>
+>     * disable the ISR of gpio driver.
+> * <u>**Notes:**</u>
+>     * `gpio` parameter is constructed from one of two function:
+>         * `Driver_construct` in `Drivers`.
+>         * `nanokernel_Task_requestDriver` in `Kernel`.
+> * <u>**Parameters:**</u>
+>     * `GPIO_Driver* gpio`: the gpio driver ISR needed to be disabled.
+> * <u>**Return:**</u>
+>     * No return.
+
+<br />
+
+```C
+void UART_ISR_changePriroity( UART_Driver *uart, ISR_PRIORITY newPriority )
+```
+
+> * <u>**Description:**</u>
+>     * change the priority of ISR of a uart driver.
+> * <u>**Notes:**</u>
+>     * `uart` parameter is constructed from one of two function:
+>         * `Driver_construct` in `Drivers`.
+>         * `nanokernel_Task_requestDriver` in `Kernel`.
+> * <u>**Parameters:**</u>
+>     * `UART_Driver* uart`: the uart driver ISR needed to be disabled.
+>     * `ISR_PRIORITY newPriority`: the new priority.
+> * <u>**Return:**</u>
+>     * No return.
+
+<br />
+
+```C
+void UART_deinit( UART_Driver* uart )
+```
+
+> * <u>**Description:**</u>
+>     * de-initiate a `UART` uart.
+> * <u>**Notes:**</u>
+>     * `uart` parameter is constructed from one of two function:
+>         * `Driver_construct` in `Drivers`.
+>         * `nanokernel_Task_requestDriver` in `Kernel`.
+> * <u>**Parameters:**</u>
+>     * `UART_Driver* uart`: the uart needed to be de-initiated.
+> * <u>**Return:**</u>
+>     * No return.
+
+<br />
+
+```C
+void UART_write( UART_Driver* uart, byte data )
+```
+
+> * <u>**Description:**</u>
+>     * write a byte to `UART` uart.
+> * <u>**Notes:**</u>
+>     * `uart` parameter is constructed from one of two function:
 >         * `Driver_construct` in `Drivers`.
 >         * `nanokernel_Task_requestDriver` in `Kernel`.
 >     * `byte` is an alias to `unsigned char`
 > * <u>**Parameters:**</u>
->     * `Driver* driver`: the driver needed to write into.
+>     * `UART_Driver* uart`: the uart needed to write into.
 >     * `byte data`: data to be written.
 > * <u>**Return:**</u>
 >     * No return.
 
 ```C
-void UART_writeLine( Driver* driver, byte* data )
+void UART_writeLine( UART_Driver* uart, byte* data )
 ```
 
 > * <u>**Description:**</u>
->     * write array of bytes to `UART` driver.
+>     * write array of bytes to `UART` uart.
 > * <u>**Notes:**</u>
->     * `driver` parameter is constructed from one of two function:
+>     * `uart` parameter is constructed from one of two function:
 >         * `Driver_construct` in `Drivers`.
 >         * `nanokernel_Task_requestDriver` in `Kernel`.
 >     * `byte` is an alias to `unsigned char`
 > * <u>**Parameters:**</u>
->     * `Driver* driver`: the driver needed to write into.
+>     * `UART_Driver* uart`: the uart needed to write into.
 >     * `byte* data`: data to be written.
 > * <u>**Return:**</u>
 >     * No return.
@@ -77,33 +192,33 @@ void UART_writeLine( Driver* driver, byte* data )
 <br />
 
 ```C
-byte UART_read( Driver* driver )
+byte UART_read( UART_Driver* uart )
 ```
 
 > * <u>**Description:**</u>
->     * read a byte from a `UART` driver.
+>     * read a byte from a `UART` uart.
 > * <u>**Notes:**</u>
->     * `driver` parameter is constructed from one of two function:
+>     * `uart` parameter is constructed from one of two function:
 >         * `Driver_construct` in `Drivers`.
 >         * `nanokernel_Task_requestDriver` in `Kernel`.
 >     * `byte` is an alias to `unsigned char`
 > * <u>**Parameters:**</u>
->     * `Driver* driver`: the driver needed to read from.
+>     * `UART_Driver* uart`: the uart needed to read from.
 > * <u>**Return:**</u>
 >     * `byte`: the read byte.
 
 ```C
-byte* UART_readLine( Driver* driver, byte* buffer, size_t len )
+byte* UART_readLine( UART_Driver* uart, byte* buffer, size_t len )
 ```
 
 > * <u>**Description:**</u>
->     * read an array of bytes from a `UART` driver.
+>     * read an array of bytes from a `UART` uart.
 > * <u>**Notes:**</u>
->     * `driver` parameter is constructed from one of two function:
+>     * `uart` parameter is constructed from one of two function:
 >         * `Driver_construct` in `Drivers`.
 >         * `nanokernel_Task_requestDriver` in `Kernel`.
 >     * `byte` is an alias to `unsigned char`
 > * <u>**Parameters:**</u>
->     * `Driver* driver`: the driver needed to read from.
+>     * `UART_Driver* uart`: the uart needed to read from.
 > * <u>**Return:**</u>
 >     * `byte`: the read byte.
